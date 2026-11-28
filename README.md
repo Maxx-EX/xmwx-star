@@ -1,0 +1,41 @@
+# ASTER — 规格书官网（第二站）
+
+Aster（星芒）的**规格书式**官网，与主站 `Maxx-EX/xmwx` 完全不同的一套设计语言：
+工程图 / 仪表 / 终端风，冷色青绿，纯 CSS 动效。
+
+- 线上地址：https://xmwx.xyz.ci
+- 主站（深空版）：https://xmwx.cc.cd
+- 项目仓库：https://github.com/Maxx-EX/aster-os
+
+## 设计
+
+| 维度 | 本站 | 主站 |
+| --- | --- | --- |
+| 语言 | 规格书 / 数据 | 叙事 / 海报 |
+| 底色 | 墨黑 + 荧光青 | 深空蓝 + 暖金 |
+| 背景 | 网格 + 雷达扫描 + 陡角度流星 | 星点 + 极光 + 流星 |
+| 排版 | 等宽标签 + 编号 + 细线表格 | 巨大标题 + 截图墙 |
+
+## 性能
+
+- 背景全部为 CSS 合成层动画（`transform` / `opacity`），**没有任何 rAF 主循环**。
+- 页面只跑三段逻辑：语言切换、滚动淡入（IntersectionObserver）、数字滚动一次。
+- 截图用 WebP，懒加载 + 固定宽高比，无布局抖动。
+- `prefers-reduced-motion` 下关闭全部动画。
+
+## 音乐
+
+`assets/audio/bgm.mp3`（96 kbps，1.8 MB，自托管，不依赖外链），曲目 **Montagem Nada**。
+浏览器禁止自动播放时不硬播，右下角浮出「播放背景音乐」按钮，点一下即可开始；没有暂停键，音量固定在 0.55。
+
+## 部署
+
+GitHub Pages，`CNAME` 写入 `xmwx.xyz.ci`。
+
+```
+python3 -m http.server 8012   # 本地预览
+```
+
+---
+
+由 **无定工作室** 支持 · programmingscience@foxmail.com
