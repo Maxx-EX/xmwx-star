@@ -164,9 +164,11 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
 .row .v{font-size:13.5px;color:#c6d4d8}
 .row .s{font-family:var(--mono);font-size:10.5px;color:var(--dim2);text-align:right;white-space:nowrap}
 @media(max-width:720px){
-  .row{grid-template-columns:34px 1fr;row-gap:6px}
-  .row .v{grid-column:2}
-  .row .s{grid-column:2;text-align:left}
+  .row{grid-template-columns:30px 1fr;row-gap:5px;padding:16px 0}
+  .row .idx{font-size:9.5px;color:#5c6f76}
+  .row .k{font-size:11.5px}
+  .row .v{grid-column:1/-1;font-size:13.5px;color:#cfdcdf;padding-left:0;line-height:1.7}
+  .row .s{grid-column:1/-1;text-align:left;font-size:9.5px;color:#42565c;padding-left:0}
 }
 
 /* ============ 数字 ============ */
@@ -294,6 +296,7 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
 }
 @media(max-width:860px){
   .nav-links{display:none}
+  .music{padding:8px 13px 8px 8px;font-size:10px;bottom:12px;right:12px}
   .hero-side{display:none}
   h1.mega{font-size:clamp(58px,19vw,110px)}
 }
