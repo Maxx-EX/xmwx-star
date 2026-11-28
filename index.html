@@ -32,7 +32,7 @@ a{color:inherit;text-decoration:none}
   radial-gradient(1100px 700px at 78% -10%,rgba(53,240,192,.07),transparent 62%),
   radial-gradient(900px 600px at 12% 108%,rgba(255,93,125,.055),transparent 60%),
   linear-gradient(180deg,#050708,#070a0c 46%,#04070a)}
-.grid{position:absolute;inset:-16%;background-image:
+.grid{position:absolute;inset:-16%;contain:paint;background-image:
   linear-gradient(var(--line) 1px,transparent 1px),
   linear-gradient(90deg,var(--line) 1px,transparent 1px);
   background-size:76px 76px;
@@ -40,16 +40,17 @@ a{color:inherit;text-decoration:none}
   mask-image:radial-gradient(ellipse 78% 62% at 50% 42%,#000 26%,transparent 78%);
   -webkit-mask-image:radial-gradient(ellipse 78% 62% at 50% 42%,#000 26%,transparent 78%);
   opacity:.55;will-change:transform}
-.grid.fine{background-size:19px 19px;opacity:.16;animation-duration:88s;animation-direction:reverse}
+.grid.fine{background-size:19px 19px;opacity:.14;animation:none}
 @keyframes pan{from{transform:translate3d(0,0,0)}to{transform:translate3d(76px,76px,0)}}
 
-.radar{position:absolute;right:-18vmax;top:-14vmax;width:74vmax;height:74vmax;border-radius:50%;
-  background:conic-gradient(from 0deg,rgba(53,240,192,.20),rgba(53,240,192,.06) 12%,rgba(53,240,192,0) 26%,rgba(53,240,192,0) 100%);
-  animation:spin 16s linear infinite;will-change:transform;
+.radar{position:absolute;right:4vmax;top:14vmax;width:64vmax;height:64vmax;border-radius:50%;
   mask-image:radial-gradient(circle,#000 12%,rgba(0,0,0,.5) 46%,transparent 72%);
   -webkit-mask-image:radial-gradient(circle,#000 12%,rgba(0,0,0,.5) 46%,transparent 72%);
-  opacity:.5}
-.radar::after{content:'';position:absolute;inset:26%;border-radius:50%;border:1px solid rgba(53,240,192,.16)}
+  opacity:.62;contain:paint}
+.radar .beam{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(53,240,192,.26),rgba(53,240,192,.08) 14%,rgba(53,240,192,0) 30%,rgba(53,240,192,0) 100%);
+  animation:spin 16s linear infinite;will-change:transform;transform:translateZ(0)}
+.radar::after{content:'';position:absolute;inset:24%;border-radius:50%;border:1px solid rgba(53,240,192,.22)}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* 流星：纯 CSS，陡角度、青白拖尾 */
@@ -284,7 +285,7 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
   <div class="bg-base"></div>
   <div class="grid"></div>
   <div class="grid fine"></div>
-  <div class="radar"></div>
+  <div class="radar"><div class="beam"></div></div>
   <div class="meteors">
     <div class="mw" style="--t:4%;--d:7.2s;--dl:.3s;--l:300px;--a:27deg"><i></i></div>
     <div class="mw" style="--t:1%;--d:10.4s;--dl:3.6s;--l:210px;--a:18deg"><i></i></div>
