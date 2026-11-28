@@ -39,3 +39,9 @@ python3 -m http.server 8012   # 本地预览
 ---
 
 由 **无定工作室** 支持 · programmingscience@foxmail.com
+
+## 上线状态（2026-11-28）
+
+- 域名：`xmwx.xyz.ci`，HTTPS 证书已批准（至 2027-02-26）。
+- 已加：截图灯箱（点击放大 / ESC 关闭）、顶部滚动进度条、`assets/og.jpg` 分享卡、`robots.txt`、`sitemap.xml`、`404.html`。
+- 实测：TTFB 1.2 s，首屏 HTML 42 KB（gzip 后约 14 KB），无图片与字体请求。
