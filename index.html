@@ -252,6 +252,10 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
   align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--dim2)}
 .nowplay.show{display:flex}
 .nowplay u{width:5px;height:5px;border-radius:50%;background:var(--cy);animation:pulse 2s infinite}
+.nowplay{cursor:pointer}
+.nowplay .pz{font:10px/1 var(--mono,monospace);color:#74868c;letter-spacing:1px;margin-left:2px}
+.nowplay.paused u{animation:none;background:#74868c}
+.nowplay.paused .pz{color:var(--cy)}
 
 /* 顶部滚动进度 */
 .prog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:250;transform:scaleX(0);transform-origin:0 50%;
@@ -490,12 +494,14 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
   <a href="https://github.com/Maxx-EX/xmwx-star" target="_blank" rel="noopener" style="color:#74868c">SITE SOURCE ↗</a>
 </footer>
 
-<div class="nowplay" id="nowplay"><u></u><span>BGM · Montagem Nada</span></div>
+<div class="nowplay" id="nowplay" role="button" tabindex="0" aria-label="pause background music">
+  <u></u><span class="t" data-i18n="music.now">BGM · Alone</span><span class="pz">❚❚</span>
+</div>
 <button class="music" id="music" aria-label="play background music">
   <span class="eq"><u></u><u></u><u></u></span><span data-i18n="music.play">播放背景音乐</span>
 </button>
 
-<audio id="bgm" src="assets/audio/bgm.mp3" preload="none" loop></audio>
+<audio id="bgm" src="assets/audio/bgm.mp3" preload="metadata" playsinline loop></audio>
 
 <script>
 (function(){
@@ -672,21 +678,32 @@ if(lbx){
   addEventListener('keydown',function(e){ if(e.key==='Escape') closeLbx(); });
 }
 
-/* 音乐：自动尝试；被拦就亮出按钮；没有暂停键 */
+/* 音乐：自动尝试；被拦就亮出按钮；nowplay 可点击暂停/继续 */
 var bgm=document.getElementById('bgm'), music=document.getElementById('music'), now=document.getElementById('nowplay');
 var armed=false, needUser=false;
 function showBtn(){ if(music) music.classList.add('show'); }
 function hideBtn(){ if(music) music.classList.remove('show'); }
+function setPlaying(on){
+  if(on){ now.classList.add('show'); now.classList.remove('paused'); hideBtn(); }
+  else { now.classList.add('show'); now.classList.add('paused'); }
+}
 function attempt(){
   var p=bgm.play();
-  if(p&&p.then){ p.then(function(){ needUser=false; hideBtn(); now.classList.add('show'); })
+  if(p&&p.then){ p.then(function(){ needUser=false; setPlaying(true); })
                   .catch(function(){ needUser=true; if(armed) showBtn(); }); }
-  else { hideBtn(); }
+  else { setPlaying(true); }
 }
-function start(){ armed=true; needUser=false; bgm.volume=.55; try{ if(bgm.readyState===0) bgm.load(); }catch(e){} attempt(); }
-bgm.addEventListener('playing',function(){ hideBtn(); now.classList.add('show'); });
+function start(){ armed=true; needUser=false; bgm.volume=.5; try{ if(bgm.readyState===0) bgm.load(); }catch(e){} attempt(); }
+function toggle(){
+  if(!armed){ start(); return; }
+  if(bgm.paused){ attempt(); } else { bgm.pause(); }
+}
+bgm.addEventListener('playing',function(){ setPlaying(true); });
+bgm.addEventListener('pause',function(){ setPlaying(false); });
 bgm.addEventListener('ended',function(){ if(armed){ bgm.currentTime=0; attempt(); } });
-music.addEventListener('click',function(e){ e.stopPropagation(); start(); });
+music.addEventListener('click',function(e){ e.stopPropagation(); toggle(); });
+now.addEventListener('click',function(e){ e.stopPropagation(); toggle(); });
+now.addEventListener('keydown',function(e){ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); toggle(); } });
 setInterval(function(){ if(armed&&!needUser&&bgm.paused) attempt(); },900);
 
 /* 入场 */
