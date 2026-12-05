@@ -391,9 +391,9 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
     <div class="row rv"><span class="idx">03</span><span class="k">AVP</span><span class="v" data-i18n="spec.r3">原创校验：EX3 签名、三级 AVP 与完整性检查，不通过就不跳</span><span class="s">EX3 / SHA-256</span></div>
     <div class="row rv"><span class="idx">04</span><span class="k">KERNEL</span><span class="v" data-i18n="spec.r4">Rust + C 混编：调度、异常、中断、MMU 页表、EL0 隔离</span><span class="s">EL1 / EL0</span></div>
     <div class="row rv"><span class="idx">05</span><span class="k">FS</span><span class="v" data-i18n="spec.r5">AsterFS：自己的超级块、inode、目录树与双分区 SD 布局</span><span class="s">AFS1</span></div>
-    <div class="row rv"><span class="idx">06</span><span class="k">UI</span><span class="v" data-i18n="spec.r6">桌面合成器、毛玻璃窗口、六格侧栏与桌面任务管理器</span><span class="s">virtio-gpu / ramfb</span></div>
+    <div class="row rv"><span class="idx">06</span><span class="k">UI</span><span class="v" data-i18n="spec.r6">桌面合成器、毛玻璃窗口、六格侧栏、任务管理器、WiFi 演示与 aedit</span><span class="s">virtio-gpu / ramfb</span></div>
     <div class="row rv"><span class="idx">07</span><span class="k">NET</span><span class="v" data-i18n="spec.r7">自写协议栈：ARP、IP、ICMP、TCP、UDP、DHCP、DNS 与 HTTPS</span><span class="s">virtio-net</span></div>
-    <div class="row rv"><span class="idx">08</span><span class="k">PKG</span><span class="v" data-i18n="spec.r8">310 个软件包索引、11 个分类、远程安装、依赖体检与 ASP/AUP/ASE 格式</span><span class="s">310 / 11</span></div>
+    <div class="row rv"><span class="idx">08</span><span class="k">PKG</span><span class="v" data-i18n="spec.r8">310 个软件包索引、11 个分类、可变长包体大小列、远程安装、依赖体检与 ASP/AUP/ASE 格式</span><span class="s">310 / 11</span></div>
     <div class="row rv"><span class="idx">09</span><span class="k">SDK</span><span class="v" data-i18n="spec.r9">C / C++ / Rust / 汇编统一入口，编译后直接打成 .asp 应用包</span><span class="s">multi-lang</span></div>
     <div class="row rv"><span class="idx">10</span><span class="k">PI</span><span class="v" data-i18n="spec.r10">树莓派 3B/4B 双分区 SD 镜像、CLI/Tkinter 刷写、回读校验与压缩流解压</span><span class="s">MBR / FAT32 + AFS</span></div>
   </div>
@@ -426,6 +426,9 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
     <figure class="shot rv"><img src="assets/shots/pkg3.webp" alt="Aster 包管理" loading="lazy" decoding="async" width="1024" height="768"><figcaption><b>04 / PKG</b><span data-i18n="shot.c4">310 包索引 · 远程安装</span></figcaption></figure>
     <figure class="shot rv"><img src="assets/shots/perfE.webp" alt="Aster 调度视图" loading="lazy" decoding="async" width="1024" height="768"><figcaption><b>05 / SCHED</b><span data-i18n="shot.c5">抢占 · 切换 · 统计</span></figcaption></figure>
     <figure class="shot rv"><img src="assets/shots/img1.webp" alt="Aster 图形与字体" loading="lazy" decoding="async" width="1024" height="768"><figcaption><b>06 / GFX</b><span data-i18n="shot.c6">像素 · 灰度字模</span></figcaption></figure>
+    <figure class="shot rv"><img src="assets/shots/wifi-desktop.webp" alt="Aster 桌面 WiFi 演示" loading="lazy" decoding="async" width="1024" height="768"><figcaption><b>07 / WIFI</b><span data-i18n="shot.c7">扫描 · 密码键盘 · 连接状态（QEMU 演示）</span></figcaption></figure>
+    <figure class="shot rv"><img src="assets/shots/pkg-size.webp" alt="Aster 包管理大小列" loading="lazy" decoding="async" width="1024" height="768"><figcaption><b>08 / PKG</b><span data-i18n="shot.c8">352–735 B 可变长占位包 · 大小列</span></figcaption></figure>
+    <figure class="shot rv"><img src="assets/shots/aedit-click.webp" alt="aedit 鼠标切行输入" loading="lazy" decoding="async" width="1024" height="768"><figcaption><b>09 / EDIT</b><span data-i18n="shot.c9">点击切行 · UTF-8 定位 · 继续输入</span></figcaption></figure>
   </div>
 </section>
 
@@ -439,7 +442,8 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
     <div class="tl-item done rv"><h3><s>0.8</s><span data-i18n="tl.t4">能连上世界</span></h3><p data-i18n="tl.d4">协议栈收发包，AsterFS 落盘，包管理装进第一个程序。</p></div>
     <div class="tl-item done rv"><h3><s>1.0.2</s><span data-i18n="tl.t5">三端发行与多语言 SDK</span></h3><p data-i18n="tl.d5">ISO、PC ELF、Termux、树莓派 SD、virt 镜像、源码与 SDK 一起发布；310 个包索引、11 类软件，49 项回归测试全绿。</p></div>
     <div class="tl-item done rv"><h3><s>1.0.3</s><span data-i18n="tl.t6">桌面任务管理器</span></h3><p data-i18n="tl.d6">侧栏「任务」直接打开内存、CPU、任务与 AFS 面板；任务名、每任务内存、CPU 采样和切换统计进入同一套内核数据接口。</p></div>
-    <div class="tl-item rv"><h3><s>NEXT</s><span data-i18n="tl.t7">EXE 与真机数据读</span></h3><p data-i18n="tl.d7">规划中：Windows 程序转译，以及树莓派 SDHCI 真机 AFS 数据读和 Windows 原生物理盘写入。</p></div>
+    <div class="tl-item rv"><h3><s>MAIN</s><span data-i18n="tl.t8">v1.0.3 后的桌面交互修复</span></h3><p data-i18n="tl.d8">桌面 WiFi 扫描、密码软键盘与连接状态闭环；QEMU 演示明确标注未真实联网。310 个占位包改为 352–735 字节可变长包体，设置页补齐大小列；aedit 支持鼠标按 UTF-8 显示宽度切行定位并继续输入。QEMU 交互验收与 49 项回归通过，尚未另打 Release。</p></div>
+    <div class="tl-item rv"><h3><s>NEXT</s><span data-i18n="tl.t7">EXE 与真机数据读</span></h3><p data-i18n="tl.d7">规划中：Windows 程序转译，以及树莓派 SDHCI 真机 AFS 数据读、BCM43438 真机 WiFi 和 Windows 原生物理盘写入。</p></div>
   </div>
 </section>
 
@@ -544,15 +548,16 @@ var EN = {
   'spec.r3':'Original verification: EX3 signatures, three-stage AVP and integrity checks',
   'spec.r4':'Rust + C: scheduling, exceptions, interrupts, MMU tables and EL0 isolation',
   'spec.r5':'AsterFS: own superblock, inodes, directory tree and dual-partition SD layout',
-  'spec.r6':'Desktop compositor, frosted windows, six-item sidebar and desktop task manager',
+  'spec.r6':'Desktop compositor, frosted windows, six-item sidebar, task manager, Wi-Fi demo and aedit',
   'spec.r7':'Own protocol stack: ARP, IP, ICMP, TCP, UDP, DHCP, DNS and HTTPS',
-  'spec.r8':'310 package entries in 11 categories, remote install, dependency checks and ASP/AUP/ASE formats',
+  'spec.r8':'310 package entries in 11 categories, variable-size package column, remote install, dependency checks and ASP/AUP/ASE formats',
   'spec.r9':'C / C++ / Rust / assembly unified build entry, packaged directly as .asp',
   'spec.r10':'Raspberry Pi 3B/4B dual-partition SD image, CLI/Tkinter flasher, read-back verify and compressed streams',
   'num.eb':'MEASURED','num.h':'It boots, <em>so it counts</em>',
   'num.l1':'core modules','num.l2':'regression tests pass','num.l3':'package entries','num.l4':'external kernel deps',
   'shot.eb':'FRAMES','shot.h':'It is really <em>running</em>',
   'shot.c1':'memory · CPU · process table','shot.c2':'six-item sidebar · windows','shot.c3':'DHCP · DNS · HTTP','shot.c4':'310 packages · remote install','shot.c5':'preemption · switches · stats','shot.c6':'pixels · grayscale glyphs',
+  'shot.c7':'scan · password keyboard · connection state (QEMU demo)','shot.c8':'352–735 B variable placeholder packages · size column','shot.c9':'click to switch lines · UTF-8 positioning · keep typing',
   'tl.eb':'ROADMAP','tl.h':'Growing from <em>a single byte</em>',
   'tl.t1':'First asm jump into C','tl.d1':'One character out of the serial port — the earliest “alive”.',
   'tl.t2':'The kernel stands up','tl.d2':'MMU tables split, EL0/EL1 isolated, tasks can switch.',
@@ -560,7 +565,8 @@ var EN = {
   'tl.t4':'Able to reach the world','tl.d4':'Packets in and out, AsterFS on disk, first package installed.',
   'tl.t5':'Three-platform release and multi-language SDK','tl.d5':'ISO, PC ELF, Termux, Raspberry Pi SD, virt image, source and SDK shipped together; 310 entries in 11 categories and 49 tests green.',
   'tl.t6':'Desktop task manager','tl.d6':'The sidebar Task entry opens memory, CPU, task and AFS panels; task names, per-task memory, CPU sampling and switch counts share one kernel data interface.',
-  'tl.t7':'EXE and real-device data read','tl.d7':'Planned: Windows program translation, Raspberry Pi SDHCI AFS data reads and native Windows raw-disk writing.',
+  'tl.t8':'Post-v1.0.3 desktop interaction fixes','tl.d8':'Desktop Wi-Fi scanning, password soft keyboard and connection state loop; the QEMU demo is explicitly not real networking. The 310 placeholder packages became variable 352–735 byte bodies and the settings page gained a size column. aedit now maps mouse clicks by UTF-8 display width so typing can continue after switching lines. QEMU interaction checks and 49 regression tests pass; no new release tag has been cut.',
+  'tl.t7':'EXE and real-device data read','tl.d7':'Planned: Windows program translation, Raspberry Pi SDHCI AFS data reads, BCM43438 real Wi-Fi and native Windows raw-disk writing.',
   'dl.eb':'GET IT','dl.h':'Pick <em>your end</em>',
   'dl.lede':'Every artifact is built from the same v1.0.3 commit: Termux, PC QEMU, Raspberry Pi SD, ISO, SDK and full source.',
   'dl.h1':'Phone','dl.d1':'Unpack under Termux with QEMU launcher and VNC configuration included.',

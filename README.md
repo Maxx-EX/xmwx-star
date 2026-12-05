@@ -43,6 +43,7 @@ python3 -m http.server 8012   # 本地预览
 - 当前站点内容同步到 Aster OS **v1.0.3**：49 项回归测试、310 个软件包索引、桌面任务管理器、多语言 SDK、树莓派双分区 SD 镜像与六张发行下载卡。
 - 新增 `assets/shots/taskmgr.webp`，首屏截图轨道以桌面任务管理器作为第一张实拍图。
 - 下载链接统一指向 `Maxx-EX/aster-os` 的 `v1.0.3` Release。
+- 同步 v1.0.3 tag 之后的 main 桌面修复（未另打 Release）：新增 `wifi-desktop.webp`、`wifi-password.webp`、`pkg-size.webp`、`aedit-click.webp`，截图轨道加入 WiFi 演示、包大小列和 aedit 跨行输入；时间线加入 MAIN 条目。文案明确 QEMU `wifi demo` 仅为界面演示，不代表真机 WiFi 已通。
 
 ## 历史上线状态（2026-11-28）
 
