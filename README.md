@@ -38,7 +38,13 @@ python3 -m http.server 8012   # 本地预览
 
 由 **无定工作室** 支持 · programmingscience@foxmail.com
 
-## 上线状态（2026-11-28）
+## 上线状态（2026-12-05）
+
+- 当前站点内容同步到 Aster OS **v1.0.3**：49 项回归测试、310 个软件包索引、桌面任务管理器、多语言 SDK、树莓派双分区 SD 镜像与六张发行下载卡。
+- 新增 `assets/shots/taskmgr.webp`，首屏截图轨道以桌面任务管理器作为第一张实拍图。
+- 下载链接统一指向 `Maxx-EX/aster-os` 的 `v1.0.3` Release。
+
+## 历史上线状态（2026-11-28）
 
 - 域名：`xmwx.xyz.ci`，HTTPS 证书已批准（至 2027-02-26）。
 - 已加：截图灯箱（点击放大 / ESC 关闭）、顶部滚动进度条、`assets/og.jpg` 分享卡、`robots.txt`、`sitemap.xml`、`404.html`。

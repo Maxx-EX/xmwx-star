@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ASTER — 规格书 / 一台自己写的操作系统</title>
-<meta name="description" content="Aster（星芒）v0.9，ARM64 原创操作系统规格书：自研引导器、原创校验、Rust + C 内核、AsterFS、四窗口图形栈、TCP/IP 协议栈、APK 运行层。无 Linux、无 Zircon、无 BSD。无定工作室支持。">
-<meta property="og:title" content="ASTER — 规格书">
-<meta property="og:description" content="从引导扇区到窗口管理器，七层全部自研。ARM64，零外部内核依赖。">
+<meta name="description" content="Aster（星芒）v1.0.3，ARM64 原创操作系统规格书：自研引导器、原创校验、Rust + C 内核、AsterFS、桌面任务管理器、TCP/IP 协议栈、310 个软件包索引、C/C++/Rust/ASM SDK 与树莓派双分区镜像。无 Linux、无 Zircon、无 BSD。无定工作室支持。">
+<meta property="og:title" content="ASTER — 规格书 v1.0.3">
+<meta property="og:description" content="从引导扇区到桌面任务管理器，核心系统全部自研。ARM64，零外部内核依赖，49 项回归测试全绿。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://xmwx.xyz.ci/">
 <meta property="og:site_name" content="ASTER Spec">
@@ -328,7 +328,7 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
 
 <div class="gate" id="gate">
   <div class="mark"></div>
-  <div class="txt">ASTER / SPEC v0.9</div>
+  <div class="txt">ASTER / SPEC v1.0.3</div>
   <div class="prog"><i></i></div>
   <button id="enter" data-i18n="gate.enter">进入规格书</button>
 </div>
@@ -351,10 +351,10 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
 
 <main>
 <section class="hero">
-  <div class="hero-top rv"><span class="dot"></span><span>DOC / ASTER-SPEC-0.9</span><span>ARM64 · 2026</span></div>
+  <div class="hero-top rv"><span class="dot"></span><span>DOC / ASTER-SPEC-1.0.3</span><span>ARM64 · 2026</span></div>
   <h1 class="mega rv"><span>ASTER</span><span class="thin" data-i18n="hero.thin">一台自己写的操作系统</span></h1>
   <div class="hero-sub">
-    <p class="hero-desc rv" data-i18n-html="hero.desc">从<b>引导扇区</b>到<b>窗口管理器</b>，七层全部自研。没有 Linux，没有 Zircon，没有 BSD 的一行代码——它跑在 4 核 ARM64 上，能开机、能开四个窗口、能上网、能装包、能跑自己写的 APK。</p>
+    <p class="hero-desc rv" data-i18n-html="hero.desc">从<b>引导扇区</b>到<b>桌面任务管理器</b>，核心系统全部自研。没有 Linux，没有 Zircon，没有 BSD 的一行代码——它跑在 ARM64 上，能开机、能开多窗口、能上网、能管理 310 个软件索引、能用 C/C++/Rust/ASM 开发应用，也能写入树莓派双分区 SD 卡。</p>
     <div class="hero-side rv">
       <span>ARCH <strong>ARM64 / AArch64</strong></span>
       <span>BOOT <strong>SELF-BUILT</strong></span>
@@ -368,10 +368,10 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
     <a class="btn" href="https://github.com/Maxx-EX/aster-os" target="_blank" rel="noopener" data-i18n="hero.b3">源码仓库</a>
   </div>
   <div class="hero-mini rv">
-    <span><b>0.8s</b><i data-i18n="mini.1">开机到桌面</i></span>
-    <span><b>46</b><i data-i18n="mini.2">回归测试</i></span>
-    <span><b>4</b><i data-i18n="mini.3">并行窗口</i></span>
-    <span><b>3</b><i data-i18n="mini.4">发布平台</i></span>
+    <span><b>49</b><i data-i18n="mini.1">回归测试</i></span>
+    <span><b>310</b><i data-i18n="mini.2">软件索引</i></span>
+    <span><b>6</b><i data-i18n="mini.3">桌面入口</i></span>
+    <span><b>v1.0.3</b><i data-i18n="mini.4">当前版本</i></span>
   </div>
   <div class="hero-foot rv"><b data-i18n="hero.by">由 无定工作室 支持</b><span>·</span><span data-i18n="hero.by2">一个人写完的一整套系统</span></div>
   <div class="hud rv" aria-hidden="true">
@@ -382,30 +382,30 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
 </section>
 
 <section class="sec" id="spec">
-  <div class="eyebrow rv"><span class="num">01</span><span data-i18n="spec.eb">SPECIFICATION</span><span class="bar"></span><span>7 LAYERS</span></div>
+  <div class="eyebrow rv"><span class="num">01</span><span data-i18n="spec.eb">SPECIFICATION</span><span class="bar"></span><span>10 MODULES</span></div>
   <h2 class="big rv" data-i18n-html="spec.h">一层一层，<em>都自己写</em></h2>
-  <p class="lede rv" data-i18n="spec.lede">下面每一行都是实际存在的模块，不是规划图。版本 0.9，46 项回归测试全绿。</p>
+  <p class="lede rv" data-i18n="spec.lede">下面每一行都是实际存在的模块，不是规划图。版本 v1.0.3，49 项回归测试全绿。</p>
   <div class="spec">
     <div class="row rv"><span class="idx">01</span><span class="k">ARCH</span><span class="v" data-i18n="spec.r1">ARM64 / AArch64，交叉编译，裸机启动</span><span class="s">aarch64-none-elf</span></div>
     <div class="row rv"><span class="idx">02</span><span class="k">BOOT</span><span class="v" data-i18n="spec.r2">自研引导器：从汇编入口跳进 C，装好栈与设备树</span><span class="s">boot.s</span></div>
-    <div class="row rv"><span class="idx">03</span><span class="k">AVP</span><span class="v" data-i18n="spec.r3">原创校验：镜像签名与完整性检查，不通过就不跳</span><span class="s">verify</span></div>
-    <div class="row rv"><span class="idx">04</span><span class="k">KERNEL</span><span class="v" data-i18n="spec.r4">Rust + C 混编：调度、异常、中断、MMU 页表</span><span class="s">EL1 / EL0</span></div>
-    <div class="row rv"><span class="idx">05</span><span class="k">FS</span><span class="v" data-i18n="spec.r5">AsterFS：自己的超级块、inode 与目录树</span><span class="s">rw</span></div>
-    <div class="row rv"><span class="idx">06</span><span class="k">UI</span><span class="v" data-i18n="spec.r6">图形栈与合成器，四窗口并存，光标可见</span><span class="s">framebuffer</span></div>
-    <div class="row rv"><span class="idx">07</span><span class="k">NET</span><span class="v" data-i18n="spec.r7">自写协议栈：IPv4、ARP、ICMP、TCP、UDP、DHCP</span><span class="s">nic</span></div>
-    <div class="row rv"><span class="idx">08</span><span class="k">PKG</span><span class="v" data-i18n="spec.r8">本地包管理：装、列、卸，走自己的文件树</span><span class="s">apk</span></div>
-    <div class="row rv"><span class="idx">09</span><span class="k">APK</span><span class="v" data-i18n="spec.r9">APK 运行层：把 Android 程序跑在这套内核上</span><span class="s">runtime</span></div>
-    <div class="row rv"><span class="idx">10</span><span class="k">EXE</span><span class="v" data-i18n="spec.r10">EXE 转译：下一步，让 Windows 程序在这里跑起来</span><span class="s">planned</span></div>
+    <div class="row rv"><span class="idx">03</span><span class="k">AVP</span><span class="v" data-i18n="spec.r3">原创校验：EX3 签名、三级 AVP 与完整性检查，不通过就不跳</span><span class="s">EX3 / SHA-256</span></div>
+    <div class="row rv"><span class="idx">04</span><span class="k">KERNEL</span><span class="v" data-i18n="spec.r4">Rust + C 混编：调度、异常、中断、MMU 页表、EL0 隔离</span><span class="s">EL1 / EL0</span></div>
+    <div class="row rv"><span class="idx">05</span><span class="k">FS</span><span class="v" data-i18n="spec.r5">AsterFS：自己的超级块、inode、目录树与双分区 SD 布局</span><span class="s">AFS1</span></div>
+    <div class="row rv"><span class="idx">06</span><span class="k">UI</span><span class="v" data-i18n="spec.r6">桌面合成器、毛玻璃窗口、六格侧栏与桌面任务管理器</span><span class="s">virtio-gpu / ramfb</span></div>
+    <div class="row rv"><span class="idx">07</span><span class="k">NET</span><span class="v" data-i18n="spec.r7">自写协议栈：ARP、IP、ICMP、TCP、UDP、DHCP、DNS 与 HTTPS</span><span class="s">virtio-net</span></div>
+    <div class="row rv"><span class="idx">08</span><span class="k">PKG</span><span class="v" data-i18n="spec.r8">310 个软件包索引、11 个分类、远程安装、依赖体检与 ASP/AUP/ASE 格式</span><span class="s">310 / 11</span></div>
+    <div class="row rv"><span class="idx">09</span><span class="k">SDK</span><span class="v" data-i18n="spec.r9">C / C++ / Rust / 汇编统一入口，编译后直接打成 .asp 应用包</span><span class="s">multi-lang</span></div>
+    <div class="row rv"><span class="idx">10</span><span class="k">PI</span><span class="v" data-i18n="spec.r10">树莓派 3B/4B 双分区 SD 镜像、CLI/Tkinter 刷写、回读校验与压缩流解压</span><span class="s">MBR / FAT32 + AFS</span></div>
   </div>
 </section>
 
 <section class="sec" id="numbers">
-  <div class="eyebrow rv"><span class="num">02</span><span data-i18n="num.eb">MEASURED</span><span class="bar"></span><span>v0.9</span></div>
+  <div class="eyebrow rv"><span class="num">02</span><span data-i18n="num.eb">MEASURED</span><span class="bar"></span><span>v1.0.3</span></div>
   <h2 class="big rv" data-i18n-html="num.h">能开机，<em>才算数</em></h2>
   <div class="nums">
-    <div class="num rv"><div class="n" data-count="7">7</div><div class="lb" data-i18n="num.l1">自研层</div></div>
-    <div class="num rv"><div class="n" data-count="46">46</div><div class="lb" data-i18n="num.l2">回归测试 PASS</div></div>
-    <div class="num rv"><div class="n" data-count="35000">35000<i>+</i></div><div class="lb" data-i18n="num.l3">行自写代码</div></div>
+    <div class="num rv"><div class="n" data-count="10">10</div><div class="lb" data-i18n="num.l1">核心模块</div></div>
+    <div class="num rv"><div class="n" data-count="49">49</div><div class="lb" data-i18n="num.l2">回归测试 PASS</div></div>
+    <div class="num rv"><div class="n" data-count="310">310</div><div class="lb" data-i18n="num.l3">软件包索引</div></div>
     <div class="num rv"><div class="n" data-count="0">0</div><div class="lb" data-i18n="num.l4">外部内核依赖</div></div>
   </div>
 </section>
@@ -420,52 +420,75 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
     </div>
   </div>
   <div class="track" id="track">
-    <figure class="shot rv"><img src="assets/shots/web12.webp" alt="Aster 图形界面" loading="lazy" decoding="async" width="1024" height="768"><figcaption><b>01 / UI</b><span data-i18n="shot.c1">四窗口 · 合成器</span></figcaption></figure>
-    <figure class="shot rv"><img src="assets/shots/perfE.webp" alt="Aster 性能视图" loading="lazy" decoding="async" width="1024" height="768"><figcaption><b>02 / PERF</b><span data-i18n="shot.c2">调度与时钟</span></figcaption></figure>
-    <figure class="shot rv"><img src="assets/shots/net7.webp" alt="Aster 网络" loading="lazy" decoding="async" width="1024" height="768"><figcaption><b>03 / NET</b><span data-i18n="shot.c3">协议栈收包</span></figcaption></figure>
-    <figure class="shot rv"><img src="assets/shots/pkg3.webp" alt="Aster 包管理" loading="lazy" decoding="async" width="1024" height="768"><figcaption><b>04 / PKG</b><span data-i18n="shot.c4">安装与列表</span></figcaption></figure>
-    <figure class="shot rv"><img src="assets/shots/img1.webp" alt="Aster 图像" loading="lazy" decoding="async" width="1024" height="768"><figcaption><b>05 / GFX</b><span data-i18n="shot.c5">像素与字体</span></figcaption></figure>
+    <figure class="shot rv"><img src="assets/shots/taskmgr.webp" alt="Aster 桌面任务管理器" loading="lazy" decoding="async" width="1024" height="768"><figcaption><b>01 / TASK</b><span data-i18n="shot.c1">内存 · CPU · 进程表</span></figcaption></figure>
+    <figure class="shot rv"><img src="assets/shots/web12.webp" alt="Aster 图形桌面" loading="lazy" decoding="async" width="1024" height="768"><figcaption><b>02 / UI</b><span data-i18n="shot.c2">六格侧栏 · 多窗口</span></figcaption></figure>
+    <figure class="shot rv"><img src="assets/shots/net7.webp" alt="Aster 网络" loading="lazy" decoding="async" width="1024" height="768"><figcaption><b>03 / NET</b><span data-i18n="shot.c3">DHCP · DNS · HTTP</span></figcaption></figure>
+    <figure class="shot rv"><img src="assets/shots/pkg3.webp" alt="Aster 包管理" loading="lazy" decoding="async" width="1024" height="768"><figcaption><b>04 / PKG</b><span data-i18n="shot.c4">310 包索引 · 远程安装</span></figcaption></figure>
+    <figure class="shot rv"><img src="assets/shots/perfE.webp" alt="Aster 调度视图" loading="lazy" decoding="async" width="1024" height="768"><figcaption><b>05 / SCHED</b><span data-i18n="shot.c5">抢占 · 切换 · 统计</span></figcaption></figure>
+    <figure class="shot rv"><img src="assets/shots/img1.webp" alt="Aster 图形与字体" loading="lazy" decoding="async" width="1024" height="768"><figcaption><b>06 / GFX</b><span data-i18n="shot.c6">像素 · 灰度字模</span></figcaption></figure>
   </div>
 </section>
 
 <section class="sec" id="timeline">
-  <div class="eyebrow rv"><span class="num">04</span><span data-i18n="tl.eb">ROADMAP</span><span class="bar"></span><span>0.1 → 0.9</span></div>
+  <div class="eyebrow rv"><span class="num">04</span><span data-i18n="tl.eb">ROADMAP</span><span class="bar"></span><span>0.1 → 1.0.3</span></div>
   <h2 class="big rv" data-i18n-html="tl.h">从一个字节<em>开始长</em></h2>
   <div class="tl">
     <div class="tl-item done rv"><h3><s>0.1</s><span data-i18n="tl.t1">第一行汇编跳进 C</span></h3><p data-i18n="tl.d1">串口吐出一个字符，那是最早的「活着」。</p></div>
     <div class="tl-item done rv"><h3><s>0.3</s><span data-i18n="tl.t2">内核立起来</span></h3><p data-i18n="tl.d2">MMU 页表拆开，EL0 与 EL1 权限隔开，任务能切换。</p></div>
     <div class="tl-item done rv"><h3><s>0.6</s><span data-i18n="tl.t3">能看见自己</span></h3><p data-i18n="tl.d3">图形栈点亮屏幕，光标第一次出现在自己写的桌面上。</p></div>
-    <div class="tl-item done rv"><h3><s>0.8</s><span data-i18n="tl.t4">能连上世界</span></h3><p data-i18n="tl.d4">协议栈收发包，文件系统落盘，包管理装进第一个程序。</p></div>
-    <div class="tl-item done rv"><h3><s>0.9</s><span data-i18n="tl.t5">能跑别人的程序</span></h3><p data-i18n="tl.d5">APK 运行层跑通，46 项测试全绿，三个平台的包一起发。</p></div>
-    <div class="tl-item rv"><h3><s>1.0</s><span data-i18n="tl.t6">EXE 转译</span></h3><p data-i18n="tl.d6">规划中：让 Windows 程序在这套自研系统上直接运行。</p></div>
+    <div class="tl-item done rv"><h3><s>0.8</s><span data-i18n="tl.t4">能连上世界</span></h3><p data-i18n="tl.d4">协议栈收发包，AsterFS 落盘，包管理装进第一个程序。</p></div>
+    <div class="tl-item done rv"><h3><s>1.0.2</s><span data-i18n="tl.t5">三端发行与多语言 SDK</span></h3><p data-i18n="tl.d5">ISO、PC ELF、Termux、树莓派 SD、virt 镜像、源码与 SDK 一起发布；310 个包索引、11 类软件，49 项回归测试全绿。</p></div>
+    <div class="tl-item done rv"><h3><s>1.0.3</s><span data-i18n="tl.t6">桌面任务管理器</span></h3><p data-i18n="tl.d6">侧栏「任务」直接打开内存、CPU、任务与 AFS 面板；任务名、每任务内存、CPU 采样和切换统计进入同一套内核数据接口。</p></div>
+    <div class="tl-item rv"><h3><s>NEXT</s><span data-i18n="tl.t7">EXE 与真机数据读</span></h3><p data-i18n="tl.d7">规划中：Windows 程序转译，以及树莓派 SDHCI 真机 AFS 数据读和 Windows 原生物理盘写入。</p></div>
   </div>
 </section>
 
 <section class="sec" id="get">
-  <div class="eyebrow rv"><span class="num">05</span><span data-i18n="dl.eb">GET IT</span><span class="bar"></span><span>v0.9</span></div>
+  <div class="eyebrow rv"><span class="num">05</span><span data-i18n="dl.eb">GET IT</span><span class="bar"></span><span>v1.0.3</span></div>
   <h2 class="big rv" data-i18n-html="dl.h">选你的<em>那一端</em></h2>
-  <p class="lede rv" data-i18n="dl.lede">三个包都是从同一个 commit 打出来的。手机端在 Termux 里跑，电脑端走云端镜像。</p>
+  <p class="lede rv" data-i18n="dl.lede">所有发行物都从同一个 v1.0.3 提交打出：手机 Termux、电脑 QEMU、树莓派 SD、ISO、SDK 与完整源码。</p>
   <div class="dl">
     <div class="dcard rv">
       <span class="t">TERMUX / ARM64</span>
       <span class="h" data-i18n="dl.h1">手机端</span>
-      <span class="d" data-i18n="dl.d1">在 Termux 里解包运行，安卓手机就能摸到这台系统。</span>
-      <span class="meta"><span>314 KB</span><span>ZIP</span></span>
-      <a class="go" href="https://github.com/Maxx-EX/xmwx/releases/download/v0.9/aster-termux.zip"><span data-i18n="dl.go">下载</span><span>↓</span></a>
+      <span class="d" data-i18n="dl.d1">在 Termux 里解包运行，自带 QEMU 启动脚本与 VNC 配置。</span>
+      <span class="meta"><span>TERMUX</span><span>ZIP</span></span>
+      <a class="go" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-1.0.3-termux.zip"><span data-i18n="dl.go">下载</span><span>↓</span></a>
     </div>
     <div class="dcard rv">
-      <span class="t">CLOUD / QEMU</span>
-      <span class="h" data-i18n="dl.h2">电脑端</span>
-      <span class="d" data-i18n="dl.d2">云端镜像，自带 QEMU 启动脚本，一条命令开机。</span>
-      <span class="meta"><span>616 KB</span><span>ZIP</span></span>
-      <a class="go" href="https://github.com/Maxx-EX/xmwx/releases/download/v0.9/aster-cloud.zip"><span data-i18n="dl.go">下载</span><span>↓</span></a>
+      <span class="t">PC / QEMU</span>
+      <span class="h" data-i18n="dl.h2">电脑云端版</span>
+      <span class="d" data-i18n="dl.d2">ELF 内核、AsterFS 数据盘与启动脚本，Linux/macOS/Windows QEMU 均可运行。</span>
+      <span class="meta"><span>PC</span><span>TAR.GZ</span></span>
+      <a class="go" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-1.0.3-elf.tar.gz"><span data-i18n="dl.go">下载</span><span>↓</span></a>
+    </div>
+    <div class="dcard rv">
+      <span class="t">RASPBERRY PI / SD</span>
+      <span class="h" data-i18n="dl.h3">树莓派 SD 卡</span>
+      <span class="d" data-i18n="dl.d3">1024 MiB MBR 双分区：64 MiB FAT32 启动区 + 959 MiB AsterFS 数据区。</span>
+      <span class="meta"><span>PI 3/4</span><span>IMG.XZ</span></span>
+      <a class="go" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-os-1.0.3-sdcard.img.xz"><span data-i18n="dl.go">下载</span><span>↓</span></a>
+    </div>
+    <div class="dcard rv">
+      <span class="t">ISO / ARCHIVE</span>
+      <span class="h" data-i18n="dl.h4">ISO 归档</span>
+      <span class="d" data-i18n="dl.d4">启动载荷、刷写工具与发行说明的离线归档；ARM64 裸机介质，不是 UEFI 安装盘。</span>
+      <span class="meta"><span>ISO</span><span>960 MiB 级</span></span>
+      <a class="go" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-os-1.0.3.iso"><span data-i18n="dl.go">下载</span><span>↓</span></a>
+    </div>
+    <div class="dcard rv">
+      <span class="t">SDK / MULTI-LANG</span>
+      <span class="h" data-i18n="dl.h5">多语言 SDK</span>
+      <span class="d" data-i18n="dl.d5">C / C++ / Rust / 汇编统一构建入口，包含头文件、链接脚本与 .asp 打包工具。</span>
+      <span class="meta"><span>SDK</span><span>TAR.GZ</span></span>
+      <a class="go" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-sdk-1.0.3-toolchains.tar.gz"><span data-i18n="dl.go">下载</span><span>↓</span></a>
     </div>
     <div class="dcard rv">
       <span class="t">SOURCE / FULL</span>
-      <span class="h" data-i18n="dl.h3">源码包</span>
-      <span class="d" data-i18n="dl.d3">完整工程：引导器、内核、图形、网络、文件系统，全在里面。</span>
-      <span class="meta"><span>715 KB</span><span>ZIP</span></span>
-      <a class="go" href="https://github.com/Maxx-EX/xmwx/releases/download/v0.9/aster-os.zip"><span data-i18n="dl.go">下载</span><span>↓</span></a>
+      <span class="h" data-i18n="dl.h6">完整源码</span>
+      <span class="d" data-i18n="dl.d6">引导器、内核、图形、网络、文件系统、工具链与文档，全部可逐行追踪。</span>
+      <span class="meta"><span>SRC</span><span>TAR.GZ</span></span>
+      <a class="go" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-os-1.0.3-src.tar.gz"><span data-i18n="dl.go">下载</span><span>↓</span></a>
     </div>
   </div>
 </section>
@@ -485,7 +508,7 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
 <div class="lbx" id="lbx" aria-hidden="true"><img alt=""><span>CLICK / ESC</span></div>
 
 <footer class="foot">
-  <b>ASTER 星芒 · v0.9 · ARM64</b>
+  <b>ASTER 星芒 · v1.0.3 · ARM64</b>
   <span>·</span>
   <span data-i18n="foot.l1">不基于任何现有内核</span>
   <span class="sp"></span>
@@ -510,44 +533,48 @@ var EN = {
   'gate.enter':'Enter the spec',
   'nav.spec':'Spec','nav.shots':'Frames','nav.time':'Roadmap','nav.get':'Get',
   'hero.thin':'an operating system, written by one person',
-  'H:hero.desc':'From the <b>boot sector</b> to the <b>window manager</b>, all seven layers are self-built. No Linux, no Zircon, no line of BSD — it runs on a quad-core ARM64, boots, opens four windows, goes online, installs packages and runs its own APKs.',
+  'H:hero.desc':'From the <b>boot sector</b> to the <b>desktop task manager</b>, the core system is self-built. No Linux, no Zircon, no line of BSD — it runs on ARM64, opens multiple windows, goes online, manages 310 package entries, builds apps in C/C++/Rust/ASM and writes a dual-partition Raspberry Pi SD card.',
   'hero.b1':'Read the spec →','hero.b2':'Download','hero.b3':'Source repo',
-  'mini.1':'to desktop','mini.2':'tests pass','mini.3':'windows','mini.4':'platforms',
+  'mini.1':'regression tests','mini.2':'package index','mini.3':'desktop entries','mini.4':'current release',
   'hero.by':'Supported by Wuding Studio','hero.by2':'one whole system, built alone',
   'spec.eb':'SPECIFICATION','spec.h':'Layer by layer, <em>all self-built</em>',
-  'spec.lede':'Every line below is a module that actually exists — not a plan. Version 0.9, 46 regression tests green.',
+  'spec.lede':'Every line below is a module that actually exists — not a plan. Version v1.0.3, 49 regression tests green.',
   'spec.r1':'ARM64 / AArch64, cross-compiled, bare-metal boot',
   'spec.r2':'Self-built loader: from asm entry into C, stack and DTB ready',
-  'spec.r3':'Original verification: image signature and integrity, no pass no jump',
-  'spec.r4':'Rust + C: scheduling, exceptions, interrupts, MMU tables',
-  'spec.r5':'AsterFS: its own superblock, inodes and directory tree',
-  'spec.r6':'Graphics stack and compositor, four windows, visible cursor',
-  'spec.r7':'Own protocol stack: IPv4, ARP, ICMP, TCP, UDP, DHCP',
-  'spec.r8':'Local package manager: install, list, remove on its own FS',
-  'spec.r9':'APK runtime: run Android programs on this kernel',
-  'spec.r10':'EXE translation: the next step, Windows programs here',
+  'spec.r3':'Original verification: EX3 signatures, three-stage AVP and integrity checks',
+  'spec.r4':'Rust + C: scheduling, exceptions, interrupts, MMU tables and EL0 isolation',
+  'spec.r5':'AsterFS: own superblock, inodes, directory tree and dual-partition SD layout',
+  'spec.r6':'Desktop compositor, frosted windows, six-item sidebar and desktop task manager',
+  'spec.r7':'Own protocol stack: ARP, IP, ICMP, TCP, UDP, DHCP, DNS and HTTPS',
+  'spec.r8':'310 package entries in 11 categories, remote install, dependency checks and ASP/AUP/ASE formats',
+  'spec.r9':'C / C++ / Rust / assembly unified build entry, packaged directly as .asp',
+  'spec.r10':'Raspberry Pi 3B/4B dual-partition SD image, CLI/Tkinter flasher, read-back verify and compressed streams',
   'num.eb':'MEASURED','num.h':'It boots, <em>so it counts</em>',
-  'num.l1':'self-built layers','num.l2':'regression tests pass','num.l3':'lines written','num.l4':'external kernel deps',
+  'num.l1':'core modules','num.l2':'regression tests pass','num.l3':'package entries','num.l4':'external kernel deps',
   'shot.eb':'FRAMES','shot.h':'It is really <em>running</em>',
-  'shot.c1':'four windows · compositor','shot.c2':'scheduling & clock','shot.c3':'stack receiving','shot.c4':'install & list','shot.c5':'pixels & fonts',
+  'shot.c1':'memory · CPU · process table','shot.c2':'six-item sidebar · windows','shot.c3':'DHCP · DNS · HTTP','shot.c4':'310 packages · remote install','shot.c5':'preemption · switches · stats','shot.c6':'pixels · grayscale glyphs',
   'tl.eb':'ROADMAP','tl.h':'Growing from <em>a single byte</em>',
   'tl.t1':'First asm jump into C','tl.d1':'One character out of the serial port — the earliest “alive”.',
   'tl.t2':'The kernel stands up','tl.d2':'MMU tables split, EL0/EL1 isolated, tasks can switch.',
   'tl.t3':'Able to see itself','tl.d3':'Graphics stack lights the panel; the cursor appears on a desktop it wrote.',
-  'tl.t4':'Able to reach the world','tl.d4':'Packets in and out, files on disk, first package installed.',
-  'tl.t5':'Able to run others','tl.d5':'APK runtime works, 46 tests green, three platform bundles shipped.',
-  'tl.t6':'EXE translation','tl.d6':'Planned: Windows programs running straight on this system.',
+  'tl.t4':'Able to reach the world','tl.d4':'Packets in and out, AsterFS on disk, first package installed.',
+  'tl.t5':'Three-platform release and multi-language SDK','tl.d5':'ISO, PC ELF, Termux, Raspberry Pi SD, virt image, source and SDK shipped together; 310 entries in 11 categories and 49 tests green.',
+  'tl.t6':'Desktop task manager','tl.d6':'The sidebar Task entry opens memory, CPU, task and AFS panels; task names, per-task memory, CPU sampling and switch counts share one kernel data interface.',
+  'tl.t7':'EXE and real-device data read','tl.d7':'Planned: Windows program translation, Raspberry Pi SDHCI AFS data reads and native Windows raw-disk writing.',
   'dl.eb':'GET IT','dl.h':'Pick <em>your end</em>',
-  'dl.lede':'All three bundles are built from the same commit. Phones run it under Termux; desktops use the cloud image.',
-  'dl.h1':'Phone','dl.d1':'Unpack under Termux and an Android phone can touch this system.',
-  'dl.h2':'Desktop','dl.d2':'Cloud image with a QEMU launcher — one command to boot.',
-  'dl.h3':'Source','dl.d3':'The whole project: loader, kernel, graphics, network, filesystem.',
+  'dl.lede':'Every artifact is built from the same v1.0.3 commit: Termux, PC QEMU, Raspberry Pi SD, ISO, SDK and full source.',
+  'dl.h1':'Phone','dl.d1':'Unpack under Termux with QEMU launcher and VNC configuration included.',
+  'dl.h2':'PC cloud image','dl.d2':'ELF kernel, AsterFS data disk and launch scripts for Linux/macOS/Windows QEMU.',
+  'dl.h3':'Raspberry Pi SD','dl.d3':'1024 MiB MBR dual partition: 64 MiB FAT32 boot plus 959 MiB AsterFS data.',
+  'dl.h4':'ISO archive','dl.d4':'Offline archive of boot payload, flasher and release notes; ARM64 bare-metal media, not a UEFI installer.',
+  'dl.h5':'Multi-language SDK','dl.d5':'C/C++/Rust/assembly build entry with headers, linker scripts and .asp packaging tools.',
+  'dl.h6':'Full source','dl.d6':'Loader, kernel, graphics, network, filesystem, tools and docs, all traceable line by line.',
   'dl.go':'Download',
   'ct.eb':'CONTACT','ct.h':'Built by <em>Wuding Studio</em>',
   'ct.lede':'One person, one machine, one system written from zero. Want to talk, use it, or fork it — just write.',
   'ct.s1':'developer and maintainer of Aster','ct.s2':'mail is read','ct.s3':'code and releases',
   'foot.l1':'not based on any existing kernel','foot.l2':'© 2026 Wuding Studio',
-  'music.play':'Play background music'
+  'music.play':'Play background music','music.now':'BGM · Alone'
 };
 var ZH = {};
 document.querySelectorAll('[data-i18n]').forEach(function(el){ ZH[el.getAttribute('data-i18n')]=el.textContent; });
