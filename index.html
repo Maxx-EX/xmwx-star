@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ASTER — 规格书 / 一台自己写的操作系统</title>
-<meta name="description" content="Aster（星芒）v1.0.6，ARM64 原创操作系统规格书：自研引导器、原创校验、Rust + C 内核、AsterFS、桌面任务管理器、TCP/IP 协议栈、310 个软件包索引、完整 C/C++/Rust/ASM/星语 SDK、766 词法、跨平台解释器与编写器、Linux/Windows/Termux 星语包、Termux 适配与树莓派双分区镜像。无 Linux、无 Zircon、无 BSD。无定工作室支持。">
+<meta name="description" content="Aster（星芒）v1.0.6，ARM64 原创操作系统规格书：自研引导器、原创校验、Rust + C 内核、AsterFS、桌面任务管理器、TCP/IP 协议栈、310 个软件包索引、完整 C/C++/Rust/ASM/星语 SDK、766 词法、跨平台解释器与编写器、Linux/Windows/Termux 星语包、Termux pkg/deb 安装器、Termux 适配与树莓派双分区镜像。无 Linux、无 Zircon、无 BSD。无定工作室支持。">
 <meta property="og:title" content="ASTER — 规格书 v1.0.6">
 <meta property="og:description" content="从引导扇区到桌面任务管理器，核心系统全部自研。ARM64，零外部内核依赖，49 项回归测试全绿。">
 <meta property="og:type" content="website">
@@ -354,7 +354,7 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
   <div class="hero-top rv"><span class="dot"></span><span>DOC / ASTER-SPEC-1.0.6</span><span>ARM64 · 2026</span></div>
   <h1 class="mega rv"><span>ASTER</span><span class="thin" data-i18n="hero.thin">一台自己写的操作系统</span></h1>
   <div class="hero-sub">
-    <p class="hero-desc rv" data-i18n-html="hero.desc">从<b>引导扇区</b>到<b>桌面任务管理器</b>，核心系统全部自研。没有 Linux，没有 Zircon，没有 BSD 的一行代码——它跑在 ARM64 上，能开机、能开多窗口、能上网、能管理 310 个软件索引、能用 C/C++/Rust/ASM 与星语开发应用；v1.0.6 提供 766 词法、解释器、图形编写器和 Linux/Windows/Termux 星语包，也能写入树莓派双分区 SD 卡。</p>
+    <p class="hero-desc rv" data-i18n-html="hero.desc">从<b>引导扇区</b>到<b>桌面任务管理器</b>，核心系统全部自研。没有 Linux，没有 Zircon，没有 BSD 的一行代码——它跑在 ARM64 上，能开机、能开多窗口、能上网、能管理 310 个软件索引、能用 C/C++/Rust/ASM 与星语开发应用；v1.0.6 提供 766 词法、解释器、图形编写器、Linux/Windows/Termux 星语包与 Termux pkg/deb 安装器，也能写入树莓派双分区 SD 卡。</p>
     <div class="hero-side rv">
       <span>ARCH <strong>ARM64 / AArch64</strong></span>
       <span>BOOT <strong>SELF-BUILT</strong></span>
@@ -444,7 +444,7 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
     <div class="tl-item done rv"><h3><s>1.0.3</s><span data-i18n="tl.t6">桌面任务管理器</span></h3><p data-i18n="tl.d6">侧栏「任务」直接打开内存、CPU、任务与 AFS 面板；任务名、每任务内存、CPU 采样和切换统计进入同一套内核数据接口。</p></div>
     <div class="tl-item rv"><h3><s>1.0.4</s><span data-i18n="tl.t8">v1.0.4：桌面交互修复</span></h3><p data-i18n="tl.d8">v1.0.4 已发布，版本常量与打包默认值已同步，9 个发行资产通过 sha256 校验并上传 Release。桌面 WiFi 扫描、密码软键盘与连接状态闭环；QEMU 演示明确标注未真实联网。310 个占位包改为 352–735 字节可变长包体，设置页补齐大小列；aedit 支持鼠标按 UTF-8 显示宽度切行定位并继续输入。QEMU 交互验收与 49 项回归通过。</p></div>
     <div class="tl-item rv"><h3><s>1.0.5</s><span data-i18n="tl.t9">v1.0.5：完整 SDK 与 Termux 星语</span></h3><p data-i18n="tl.d9">v1.0.5 已发布，10 个上传文件包含 8 个发行资产与 2 份 SHA-256 清单。完整 SDK 收录 aster-pkg、AsterLibc、星语、XUI、文档、工具和示例，C/C++/Rust/汇编/星语模板均构建出 .asp；独立星语包可单独分发。Termux 包加入 TERMUX.md、termux-run.sh、xing/、sysroot、xide.asp 与 xhello.asp，VNC 连接 127.0.0.1:5901。发行脚本支持 KVM/TCG 探测，Makefile 支持 TCG 多线程参数；QEMU raspi3b 已验证 SDHCI CMD17、MBR 与 AsterFS 数据路径，真机 SDHCI/SDIO、BCM43438 与 WPA2 仍待上机。make test 49 PASS / 0 FAIL。</p></div>
-    <div class="tl-item rv"><h3><s>1.0.6</s><span data-i18n="tl.t10">v1.0.6：星语工具链与多平台发行</span></h3><p data-i18n="tl.d10">v1.0.6 已发布，17 个上传文件包含 15 个发行资产与 2 份 SHA-256 清单。星语词法目录扩展到 766 个唯一符号，新增 xingrun.py 解释器、xing.py 统一入口和 Tkinter 编写器；XUI 增加 hbox/vbox/grid/tabs 等布局控件。Linux/macOS/Termux shell、Windows .bat、Linux/Windows/Termux/全平台星语包和 PLATFORM.md 同步补齐。make test 49 PASS / 0 FAIL，test-xing 与全量 mkdist 均通过。Tkinter 编写器未做云主机弹窗验收，新 XUI 交互状态机仍在接入；真机树莓派与 WPA2 边界保持不变。</p></div>
+    <div class="tl-item rv"><h3><s>1.0.6</s><span data-i18n="tl.t10">v1.0.6：星语工具链与多平台发行</span></h3><p data-i18n="tl.d10">v1.0.6 已发布，20 个上传文件包含 18 个发行资产与 2 份 SHA-256 清单。星语词法目录扩展到 766 个唯一符号，新增 xingrun.py 解释器、xing.py 统一入口和 Tkinter 编写器；XUI 增加 hbox/vbox/grid/tabs 等布局控件。Linux/macOS/Termux shell、Windows .bat、Linux/Windows/Termux/全平台星语包、Termux pkg/deb 安装器和 PLATFORM.md 同步补齐。make test 49 PASS / 0 FAIL，test-xing 与全量 mkdist 均通过。Tkinter 编写器未做云主机弹窗验收，新 XUI 交互状态机仍在接入；真机树莓派与 WPA2 边界保持不变。</p></div>
     <div class="tl-item rv"><h3><s>NEXT</s><span data-i18n="tl.t7">EXE 与真机数据读</span></h3><p data-i18n="tl.d7">规划中：Windows 程序转译，树莓派真机 SDHCI/SDIO 与 AFS 数据读、BCM43438 真机 WiFi/WPA2，以及 Windows 原生物理盘写入。QEMU raspi3b 数据路径已在 v1.0.5/v1.0.6 构建中复验，真机边界仍保留。</p></div>
   </div>
 </section>
@@ -452,14 +452,16 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
 <section class="sec" id="get">
   <div class="eyebrow rv"><span class="num">05</span><span data-i18n="dl.eb">GET IT</span><span class="bar"></span><span>v1.0.6 Release</span></div>
   <h2 class="big rv" data-i18n-html="dl.h">选你的<em>那一端</em></h2>
-  <p class="lede rv" data-i18n="dl.lede">v1.0.6 已发布，下载按钮指向 v1.0.6 Release 资产：手机 Termux、电脑 QEMU、树莓派 SD、ISO、完整 SDK、独立星语包、Linux/Windows/Termux 星语包与完整源码；所有资产均通过 sha256 校验。</p>
+  <p class="lede rv" data-i18n="dl.lede">v1.0.6 已发布，下载按钮指向 v1.0.6 Release 资产：手机 Termux、电脑 QEMU、树莓派 SD、ISO、完整 SDK、独立星语包、Linux/Windows/Termux 星语包、Termux pkg/deb 安装器与完整源码；所有资产均通过 sha256 校验。</p>
   <div class="dl">
     <div class="dcard rv">
       <span class="t">TERMUX / ARM64</span>
       <span class="h" data-i18n="dl.h1">手机端</span>
-      <span class="d" data-i18n="dl.d1">在 Termux 里解包运行，自带 QEMU 启动脚本与 VNC 配置。</span>
-      <span class="meta"><span>TERMUX</span><span>ZIP</span></span>
-      <a class="go" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-1.0.6-termux.zip"><span data-i18n="dl.go">下载</span><span>↓</span></a>
+      <span class="d" data-i18n="dl.d1">Termux 专用 ZIP、aarch64 deb 与 pkg 一键安装器；自带 QEMU 启动脚本、VNC 配置和星语工具链。</span>
+      <span class="meta"><span>TERMUX</span><span>ZIP / DEB / SH</span></span>
+      <a class="go" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-1.0.6-termux.zip"><span data-i18n="dl.go">ZIP</span><span>↓</span></a>
+      <a class="go" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-os-termux_1.0.6_aarch64.deb"><span data-i18n="dl.go">DEB</span><span>↓</span></a>
+      <a class="go" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-termux-installer-1.0.6.sh"><span data-i18n="dl.go">PKG</span><span>↓</span></a>
     </div>
     <div class="dcard rv">
       <span class="t">PC / QEMU</span>
@@ -513,9 +515,10 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
     <div class="dcard rv">
       <span class="t">XING / TERMUX</span>
       <span class="h" data-i18n="dl.h10">Termux 星语包</span>
-      <span class="d" data-i18n="dl.d10">Termux 专用入口、Python 星语工具链、XUI、sysroot、示例与平台说明。</span>
-      <span class="meta"><span>XING</span><span>93 KB</span></span>
-      <a class="go" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing-1.0.6-termux.zip"><span data-i18n="dl.go">下载</span><span>↓</span></a>
+      <span class="d" data-i18n="dl.d10">Termux 专用入口、Python 星语工具链、XUI、sysroot、示例、平台说明与 aarch64 deb。</span>
+      <span class="meta"><span>XING</span><span>ZIP / DEB</span></span>
+      <a class="go" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing-1.0.6-termux.zip"><span data-i18n="dl.go">ZIP</span><span>↓</span></a>
+      <a class="go" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing_1.0.6_aarch64.deb"><span data-i18n="dl.go">DEB</span><span>↓</span></a>
     </div>
     <div class="dcard rv">
       <span class="t">XING / ALL PLATFORMS</span>
@@ -604,11 +607,11 @@ var EN = {
   'tl.t6':'Desktop task manager','tl.d6':'The sidebar Task entry opens memory, CPU, task and AFS panels; task names, per-task memory, CPU sampling and switch counts share one kernel data interface.',
   'tl.t8':'v1.0.4: desktop interaction fixes','tl.d8':'Aster OS 1.0.4 is released. Source constants and packaging defaults are synced, and the nine release artifacts passed sha256 verification before upload. Desktop Wi-Fi scanning, password soft keyboard and connection state loop; the QEMU demo is explicitly not real networking. The 310 placeholder packages became variable 352–735 byte bodies and the settings page gained a size column. aedit now maps mouse clicks by UTF-8 display width so typing can continue after switching lines. QEMU interaction checks and 49 regression tests pass.',
   'tl.t9':'v1.0.5: complete SDK and Termux Xingyu','tl.d9':'Aster OS 1.0.5 is released with ten uploaded files: eight release artifacts and two SHA-256 manifests. The complete SDK bundles aster-pkg, AsterLibc, Xingyu, XUI, docs, tools and examples; C/C++/Rust/assembly/Xingyu templates all build .asp packages. A standalone Xingyu package can be distributed separately. The Termux package adds TERMUX.md, termux-run.sh, xing/, sysroot, xide.asp and xhello.asp; VNC connects to 127.0.0.1:5901. Launchers detect KVM or use TCG multi-threading, and Makefile supports TCG thread controls. QEMU raspi3b verified the SDHCI CMD17, MBR and AsterFS data path, while real Raspberry Pi SDHCI/SDIO, BCM43438 and WPA2 remain unverified. make test reports 49 PASS / 0 FAIL.',
-  'tl.t10':'v1.0.6: Xingyu toolchain and multi-platform releases','tl.d10':'Aster OS 1.0.6 is released with 17 uploaded files: 15 release artifacts and two SHA-256 manifests. The Xingyu lexicon catalog grows to 766 unique symbols; xingrun.py, the unified xing.py CLI and the Tkinter xing_editor.py are new. XUI adds hbox, vbox, grid and tabs layouts. Linux/macOS/Termux shell launchers, Windows .bat launchers, Linux/Windows/Termux/all-platform Xingyu archives and PLATFORM.md are included. make test reports 49 PASS / 0 FAIL, test-xing and the full mkdist run passed. The Tkinter editor was not popup-tested on the cloud host, new XUI interaction state machines are still being wired, and real Raspberry Pi/WPA2 boundaries remain.',
+  'tl.t10':'v1.0.6: Xingyu toolchain and multi-platform releases','tl.d10':'Aster OS 1.0.6 is released with 20 uploaded files: 18 release artifacts and two SHA-256 manifests. The Xingyu lexicon catalog grows to 766 unique symbols; xingrun.py, the unified xing.py CLI and the Tkinter xing_editor.py are new. XUI adds hbox, vbox, grid and tabs layouts. Linux/macOS/Termux shell launchers, Windows .bat launchers, Linux/Windows/Termux/all-platform Xingyu archives, Termux pkg/deb installers and PLATFORM.md are included. make test reports 49 PASS / 0 FAIL, test-xing and the full mkdist run passed. The Tkinter editor was not popup-tested on the cloud host, new XUI interaction state machines are still being wired, and real Raspberry Pi/WPA2 boundaries remain.',
   'tl.t7':'EXE and real-device data read','tl.d7':'Planned: Windows program translation, real Raspberry Pi SDHCI/SDIO and AFS data reads, BCM43438 real Wi-Fi/WPA2, and native Windows raw-disk writing. The QEMU raspi3b data path was rechecked in the v1.0.5/v1.0.6 builds; the real-hardware boundary remains.',
   'dl.eb':'GET IT','dl.h':'Pick <em>your end</em>',
-  'dl.lede':'v1.0.6 is released and the download buttons point to the v1.0.6 Release artifacts: Termux, PC QEMU, Raspberry Pi SD, ISO, complete SDK, standalone Xingyu package, Linux/Windows/Termux Xingyu packages and full source. All artifacts passed sha256 verification.',
-  'dl.h1':'Phone','dl.d1':'Unpack under Termux with QEMU launcher, VNC configuration, Xingyu sources, sysroot and prebuilt xide/xhello apps.',
+  'dl.lede':'v1.0.6 is released and the download buttons point to the v1.0.6 Release artifacts: Termux, PC QEMU, Raspberry Pi SD, ISO, complete SDK, standalone Xingyu package, Linux/Windows/Termux Xingyu packages, Termux pkg/deb installers and full source. All artifacts passed sha256 verification.',
+  'dl.h1':'Phone','dl.d1':'Termux ZIP, aarch64 deb and one-shot pkg installer with QEMU launcher, VNC configuration, Xingyu sources, sysroot and prebuilt xide/xhello apps.',
   'dl.h2':'PC cloud image','dl.d2':'ELF kernel, AsterFS data disk and launch scripts for Linux/macOS/Windows QEMU.',
   'dl.h3':'Raspberry Pi SD','dl.d3':'1024 MiB MBR dual partition: 64 MiB FAT32 boot plus 959 MiB AsterFS data.',
   'dl.h4':'ISO archive','dl.d4':'Offline archive of boot payload, flasher and release notes; ARM64 bare-metal media, not a UEFI installer.',
@@ -616,7 +619,7 @@ var EN = {
   'dl.h7':'Standalone Xingyu','dl.d7':'xingc.py, xingrun.py, xing.py, Tkinter editor, Xingyu examples, XUI compiler, sysroot and docs for independent distribution.',
   'dl.h8':'Linux Xingyu package','dl.d8':'Linux/macOS-style launcher, interpreter, compiler, Tkinter editor, XUI, sysroot and examples.',
   'dl.h9':'Windows Xingyu package','dl.d9':'Windows .bat launchers, Xingyu interpreter, compiler, graphical editor, XUI and Markdown docs.',
-  'dl.h10':'Termux Xingyu package','dl.d10':'Termux-specific entry, Python Xingyu toolchain, XUI, sysroot, examples and platform notes.',
+  'dl.h10':'Termux Xingyu package','dl.d10':'Termux-specific entry, Python Xingyu toolchain, XUI, sysroot, examples, platform notes and aarch64 deb.',
   'dl.h11':'All-platform Xingyu bundle','dl.d11':'Linux, Windows, Termux and shell launchers in one offline bundle for multi-platform development.',
   'dl.h6':'Full source','dl.d6':'Loader, kernel, graphics, network, filesystem, tools and docs, all traceable line by line.',
   'dl.go':'Download',
