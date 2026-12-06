@@ -445,6 +445,7 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
     <div class="tl-item rv"><h3><s>1.0.4</s><span data-i18n="tl.t8">v1.0.4：桌面交互修复</span></h3><p data-i18n="tl.d8">v1.0.4 已发布，版本常量与打包默认值已同步，9 个发行资产通过 sha256 校验并上传 Release。桌面 WiFi 扫描、密码软键盘与连接状态闭环；QEMU 演示明确标注未真实联网。310 个占位包改为 352–735 字节可变长包体，设置页补齐大小列；aedit 支持鼠标按 UTF-8 显示宽度切行定位并继续输入。QEMU 交互验收与 49 项回归通过。</p></div>
     <div class="tl-item rv"><h3><s>1.0.5</s><span data-i18n="tl.t9">v1.0.5：完整 SDK 与 Termux 星语</span></h3><p data-i18n="tl.d9">v1.0.5 已发布，10 个上传文件包含 8 个发行资产与 2 份 SHA-256 清单。完整 SDK 收录 aster-pkg、AsterLibc、星语、XUI、文档、工具和示例，C/C++/Rust/汇编/星语模板均构建出 .asp；独立星语包可单独分发。Termux 包加入 TERMUX.md、termux-run.sh、xing/、sysroot、xide.asp 与 xhello.asp，VNC 连接 127.0.0.1:5901。发行脚本支持 KVM/TCG 探测，Makefile 支持 TCG 多线程参数；QEMU raspi3b 已验证 SDHCI CMD17、MBR 与 AsterFS 数据路径，真机 SDHCI/SDIO、BCM43438 与 WPA2 仍待上机。make test 49 PASS / 0 FAIL。</p></div>
     <div class="tl-item rv"><h3><s>1.0.6</s><span data-i18n="tl.t10">v1.0.6：星语工具链与多平台发行</span></h3><p data-i18n="tl.d10">v1.0.6 已发布，20 个上传文件包含 18 个发行资产与 2 份 SHA-256 清单。星语词法目录扩展到 766 个唯一符号，新增 xingrun.py 解释器、xing.py 统一入口和 Tkinter 编写器；XUI 增加 hbox/vbox/grid/tabs 等布局控件。Linux/macOS/Termux shell、Windows .bat、Linux/Windows/Termux/全平台星语包、Termux pkg/deb 安装器和 PLATFORM.md 同步补齐。make test 49 PASS / 0 FAIL，test-xing 与全量 mkdist 均通过。Tkinter 编写器未做云主机弹窗验收，新 XUI 交互状态机仍在接入；真机树莓派与 WPA2 边界保持不变。</p></div>
+    <div class="tl-item rv"><h3><s>1.0.6-hotfix2</s><span>Termux 安装器第二轮热修</span></h3><p>真机 Termux 截图暴露的依赖误报与 <code>aster</code> 命令缺失已修复：必需依赖失败会退出 1，可选 clang/binutils/python-tk 失败不阻塞 CLI；本地 deb 改由 pkg/apt 解析，不再使用 <code>dpkg -i --force-depends</code>；安装器和 deb 补齐 <code>aster</code>、<code>aster-os</code>、<code>xing</code>、<code>aster-xing</code>，启动脚本修复符号链接解析。QEMU full/headless 任一可用均自动识别，Python 版本冲突给出修复命令。手机 UI 与自研生态要求已写入仓库 docs。云主机完成 fake pkg/dpkg、deb 结构、ZIP 与 SHA 校验，真实手机 Termux 仍待验收。</p></div>
     <div class="tl-item rv"><h3><s>NEXT</s><span data-i18n="tl.t7">EXE 与真机数据读</span></h3><p data-i18n="tl.d7">规划中：Windows 程序转译，树莓派真机 SDHCI/SDIO 与 AFS 数据读、BCM43438 真机 WiFi/WPA2，以及 Windows 原生物理盘写入。QEMU raspi3b 数据路径已在 v1.0.5/v1.0.6 构建中复验，真机边界仍保留。</p></div>
   </div>
 </section>
@@ -453,6 +454,7 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
   <div class="eyebrow rv"><span class="num">05</span><span data-i18n="dl.eb">GET IT</span><span class="bar"></span><span>v1.0.6 Release</span></div>
   <h2 class="big rv" data-i18n-html="dl.h">选你的<em>那一端</em></h2>
   <p class="lede rv" data-i18n="dl.lede">v1.0.6 已发布，下载按钮指向 v1.0.6 Release 资产：手机 Termux、电脑 QEMU、树莓派 SD、ISO、完整 SDK、独立星语包、Linux/Windows/Termux 星语包、Termux pkg/deb 安装器与完整源码；所有资产均通过 sha256 校验。</p>
+  <p class="lede rv" style="margin-top:10px;font-size:13px;line-height:1.7;opacity:.86">Termux 热修：安装后使用 <code>aster</code> 或 <code>aster-os</code> 启动；本地 deb 用 <code>pkg install ./xxx.deb</code> 或 <code>apt install ./xxx.deb</code>，不要使用 <code>dpkg -i --force-depends</code>。自研生态与手机 UI 要求见 <a href="https://github.com/Maxx-EX/aster-os/blob/main/docs/ECOSYSTEM_REQUIREMENTS.md" target="_blank" rel="noopener">ECOSYSTEM_REQUIREMENTS.md</a> 与 <a href="https://github.com/Maxx-EX/aster-os/blob/main/docs/PHONE_UI_REQUIREMENTS.md" target="_blank" rel="noopener">PHONE_UI_REQUIREMENTS.md</a>。</p>
   <div class="dl">
     <div class="dcard rv">
       <span class="t">TERMUX / ARM64</span>
@@ -488,28 +490,28 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
       <span class="t">SDK / MULTI-LANG</span>
       <span class="h" data-i18n="dl.h5">完整 SDK</span>
       <span class="d" data-i18n="dl.d5">C / C++ / Rust / 汇编 / 星语统一构建入口，包含 AsterLibc、头文件、链接脚本、XUI 与 .asp 打包工具。</span>
-      <span class="meta"><span>SDK</span><span>180 KB</span></span>
+      <span class="meta"><span>SDK</span><span>185 KB</span></span>
       <a class="go" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-sdk-1.0.6-toolchains.tar.gz"><span data-i18n="dl.go">下载</span><span>↓</span></a>
     </div>
     <div class="dcard rv">
       <span class="t">XINGYU / STANDALONE</span>
       <span class="h" data-i18n="dl.h7">独立星语包</span>
       <span class="d" data-i18n="dl.d7">xingc.py、星语示例、XUI 编译器、sysroot、文档与内置运行时，可单独分发给应用开发者。</span>
-      <span class="meta"><span>XING</span><span>80 KB</span></span>
+      <span class="meta"><span>XING</span><span>83 KB</span></span>
       <a class="go" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing-1.0.6.tar.gz"><span data-i18n="dl.go">下载</span><span>↓</span></a>
     </div>
     <div class="dcard rv">
       <span class="t">XING / LINUX</span>
       <span class="h" data-i18n="dl.h8">Linux 星语包</span>
       <span class="d" data-i18n="dl.d8">Linux/macOS 风格启动器、解释器、编译器、Tkinter 编写器、XUI、sysroot 与示例。</span>
-      <span class="meta"><span>XING</span><span>79 KB</span></span>
+      <span class="meta"><span>XING</span><span>83 KB</span></span>
       <a class="go" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing-1.0.6-linux.tar.gz"><span data-i18n="dl.go">下载</span><span>↓</span></a>
     </div>
     <div class="dcard rv">
       <span class="t">XING / WINDOWS</span>
       <span class="h" data-i18n="dl.h9">Windows 星语包</span>
       <span class="d" data-i18n="dl.d9">Windows .bat 启动器、星语解释器、编译器、图形编写器、XUI 与 Markdown 文档。</span>
-      <span class="meta"><span>XING</span><span>92 KB</span></span>
+      <span class="meta"><span>XING</span><span>97 KB</span></span>
       <a class="go" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing-1.0.6-windows.zip"><span data-i18n="dl.go">下载</span><span>↓</span></a>
     </div>
     <div class="dcard rv">
@@ -524,7 +526,7 @@ h1.mega .thin{font-weight:200;letter-spacing:.06em;font-size:.32em;color:var(--c
       <span class="t">XING / ALL PLATFORMS</span>
       <span class="h" data-i18n="dl.h11">全平台星语合集</span>
       <span class="d" data-i18n="dl.d11">Linux、Windows、Termux 与 shell 启动器合集，适合离线分发和多平台开发。</span>
-      <span class="meta"><span>XING</span><span>90 KB</span></span>
+      <span class="meta"><span>XING</span><span>95 KB</span></span>
       <a class="go" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing-1.0.6-all-platforms.zip"><span data-i18n="dl.go">下载</span><span>↓</span></a>
     </div>
     <div class="dcard rv">
